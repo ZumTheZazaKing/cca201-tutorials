@@ -1,111 +1,1192 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CCA201 Tutorials</title>
-    <style>
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 0 20px;
-            line-height: 1.6;
-            color: white;
-            background-color: #131A19;
-        }
-        h1 {
-            border-bottom: 2px solid #C9D3CC;
-            padding-bottom: 10px;
-            font-size: 2rem;
-            margin-bottom: 24px;
-        }
-        .link-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        .link-item {
-            background: #1C2524;
-            padding: 20px;
-            border-radius: 10px;
-            border: 1px solid #131A19;
-            margin-bottom: 15px;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-        .link-item:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        }
-        a {
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: white;
-            text-decoration: underline;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        p {
-            margin: 8px 0 0 0;
-            color: #a5a9a9;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CCA201 Lab &amp; Simulation Index</title>
+<meta name="description" content="Search every CCA201 operating systems tutorial, interactive lab and simulation in one place.">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('cca201-theme');
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;display=swap" rel="stylesheet">
+<style>
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
+
+  :root {
+    --bg: #EEF2EC;
+    --panel: #FFFFFF;
+    --panel-2: #F6F9F4;
+    --ink: #1D2B2A;
+    --muted: #566664;
+    --line: #C9D3CC;
+    --soft: #E2E9E3;
+    --chip: #F1F6F0;
+    --accent: #1F6F5C;
+    --accent-strong: #155547;
+    --accent-soft: #DCEFE6;
+    --on-accent: #FFFFFF;
+    --glow-1: rgba(47, 111, 219, 0.10);
+    --glow-2: rgba(31, 122, 90, 0.13);
+    --ring: rgba(31, 111, 92, 0.30);
+    --shadow: 0 1px 2px rgba(24, 43, 38, 0.05), 0 18px 40px -28px rgba(24, 43, 38, 0.35);
+    --header: rgba(238, 242, 236, 0.85);
+    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #121917;
+    --panel: #1A2321;
+    --panel-2: #202B28;
+    --ink: #E9F0EA;
+    --muted: #A3B0A9;
+    --line: #2E3B37;
+    --soft: #22302C;
+    --chip: #1D2724;
+    --accent: #7FD3B4;
+    --accent-strong: #A7E6CD;
+    --accent-soft: #1E3A31;
+    --on-accent: #0E1A16;
+    --glow-1: rgba(47, 111, 219, 0.16);
+    --glow-2: rgba(31, 122, 90, 0.15);
+    --ring: rgba(127, 211, 180, 0.28);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 22px 45px -30px rgba(0, 0, 0, 0.8);
+    --header: rgba(18, 25, 23, 0.85);
+    color-scheme: dark;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(900px 520px at 12% -12%, var(--glow-1), transparent 62%),
+      radial-gradient(760px 460px at 102% 0%, var(--glow-2), transparent 58%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  [hidden] { display: none !important; }
+
+  a { color: inherit; }
+
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    z-index: 200;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: var(--panel);
+    border: 1px solid var(--accent);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: top 0.15s ease;
+  }
+  .skip-link:focus { top: 12px; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--header);
+    border-bottom: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .bar {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 13px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+    text-decoration: none;
+    min-width: 0;
+  }
+
+  .logo {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(140deg, var(--accent), var(--accent-strong));
+    color: var(--on-accent);
+    box-shadow: 0 6px 16px -8px var(--accent);
+  }
+  .logo svg { width: 21px; height: 21px; }
+
+  .brand-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+  .brand-title { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; font-size: 1.02rem; }
+  .brand-sub { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 9px 15px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+  }
+  .theme-toggle:hover { background: var(--panel-2); border-color: var(--accent); }
+  .theme-toggle:active { transform: scale(0.97); }
+  .theme-toggle:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+  .theme-toggle .icon { width: 18px; height: 18px; flex: none; }
+  .theme-toggle .sun { display: none; }
+  :root[data-theme="dark"] .theme-toggle .sun { display: block; }
+  :root[data-theme="dark"] .theme-toggle .moon { display: none; }
+
+  /* ---------- Layout ---------- */
+  main {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 52px 24px 40px;
+  }
+
+  .hero { max-width: 720px; margin-bottom: 30px; }
+
+  .eyebrow {
+    margin: 0;
+    color: var(--accent-strong);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 12px 0 14px;
+    font-family: var(--display);
+    font-size: clamp(2.15rem, 5.2vw, 3.55rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+
+  .lede {
+    margin: 0 0 22px;
+    max-width: 60ch;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.8vw, 1.14rem);
+  }
+
+  .stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .stats li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .stats strong { color: var(--ink); font-size: 0.95rem; }
+
+  /* ---------- Search & filters ---------- */
+  .controls { margin: 0 0 18px; }
+
+  .searchbox {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px 4px 15px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .searchbox:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--ring), var(--shadow);
+  }
+  .searchbox > .icon { flex: none; width: 21px; height: 21px; color: var(--muted); }
+
+  #search {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 10px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 1rem;
+  }
+  #search::placeholder { color: var(--muted); }
+  #search::-webkit-search-cancel-button { display: none; }
+
+  .kbd-hint {
+    flex: none;
+    padding: 2px 8px;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    background: var(--chip);
+    color: var(--muted);
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .clear-search {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .clear-search:hover { background: var(--soft); color: var(--ink); }
+  .clear-search:focus-visible { outline: 3px solid var(--ring); }
+  .clear-search svg { width: 18px; height: 18px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--ink); }
+  .chip:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+  .chip[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .chip .num {
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--muted);
+    font-size: 0.74rem;
+    line-height: 1.7;
+  }
+  .chip[aria-pressed="true"] .num { background: rgba(255, 255, 255, 0.22); color: inherit; }
+
+  .status {
+    min-height: 1.4em;
+    margin: 0 0 4px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  /* ---------- Groups & cards ---------- */
+  .group { margin-top: 32px; }
+
+  .group-head {
+    display: flex;
+    align-items: baseline;
+    gap: 11px;
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .group-head h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 1.32rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .group-count {
+    padding: 2px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--chip);
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+  .group-sub {
+    margin: 0 0 0 auto;
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: right;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 158px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--panel);
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: 0 1px 0 rgba(24, 43, 38, 0.03);
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    border-radius: 16px 16px 0 0;
+    background: linear-gradient(90deg, var(--accent), transparent 75%);
+    opacity: 0;
+    transition: opacity 0.16s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    background: var(--panel-2);
+    box-shadow: var(--shadow);
+  }
+  .card:hover::before { opacity: 1; }
+  .card:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+
+  .card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+
+  .badge {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .card h3 {
+    margin: 0 0 5px;
+    font-family: var(--display);
+    font-size: 1.06rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.012em;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.89rem;
+    line-height: 1.5;
+  }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 13px;
+  }
+
+  .tag {
+    padding: 2px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--chip);
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .open {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--accent-strong);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .open svg { width: 15px; height: 15px; transition: transform 0.16s ease; }
+  .card:hover .open svg { transform: translateX(3px); }
+
+  /* ---------- Empty state ---------- */
+  .empty {
+    margin-top: 36px;
+    padding: 48px 24px;
+    border: 1px dashed var(--line);
+    border-radius: 18px;
+    background: var(--panel);
+    text-align: center;
+  }
+  .empty svg { width: 38px; height: 38px; color: var(--muted); }
+  .empty h2 {
+    margin: 12px 0 6px;
+    font-family: var(--display);
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+  }
+  .empty p { margin: 0 0 18px; color: var(--muted); font-size: 0.93rem; }
+  .empty .chip { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .empty .chip:hover { filter: brightness(1.07); color: var(--on-accent); }
+
+  /* ---------- Footer ---------- */
+  .site-footer {
+    margin-top: 54px;
+    border-top: 1px solid var(--line);
+    padding: 24px 24px calc(30px + env(safe-area-inset-bottom, 0px));
+  }
+  .footer-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+    color: var(--muted);
+    font-size: 0.84rem;
+  }
+  .footer-inner p { margin: 0; }
+  .footer-inner a { color: var(--accent-strong); font-weight: 700; }
+
+  .to-top {
+    position: fixed;
+    right: 20px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.18s ease, transform 0.18s ease, background 0.18s ease;
+  }
+  .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+  .to-top:hover { background: var(--panel-2); }
+  .to-top:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+  .to-top svg { width: 19px; height: 19px; }
+
+  @media (max-width: 720px) {
+    .bar { padding: 11px 16px; }
+    main { padding: 38px 16px 30px; }
+    .hero { margin-bottom: 24px; }
+    .brand-sub { display: none; }
+    .theme-toggle { padding: 9px 13px; }
+    .group-sub { display: none; }
+    .group-head { gap: 9px; }
+    .group-head h2 { font-size: 1.18rem; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+    .site-footer { padding-inline: 16px; }
+    .to-top { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  }
+
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .kbd-hint { display: none; }
+    .grid { grid-template-columns: 1fr; }
+    .card { min-height: 0; padding: 16px; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex: none; }
+    .searchbox { padding-left: 12px; }
+    #search { padding: 13px 8px; font-size: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
+  }
+</style>
 </head>
-<body>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
 
-    <h1>CCA201 Tutorials</h1>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html" aria-label="CCA201 lab index home">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="6" rx="1.5"></rect>
+          <rect x="3" y="14" width="18" height="6" rx="1.5"></rect>
+          <path d="M7 7h.01M7 17h.01"></path>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-title">CCA201</span>
+        <span class="brand-sub">Lab &amp; simulation index</span>
+      </span>
+    </a>
 
-    <ul class="link-list">
-        <li class="link-item">
-            <a href="Inside the OS – interactive lab.html">Inside the OS</a>
-            <p>Tutorial 1 - Chapter 1</p>
-        </li>
-        <li class="link-item">
-            <a href="Inside Memory.html">Inside Memory</a>
-            <p>Tutorial 2 - Chapter 2</p>
-        </li>
-        <li class="link-item">
-            <a href="Inside Paging.html">Inside Paging</a>
-            <p>Tutorial 3 - Chapter 3</p>
-        </li>
-        <li class="link-item">
-            <a href="Inside Scheduling.html">Inside Scheduling</a>
-            <p>Tutorial 4 - Chapter 4 Pt. 1</p>
-        </li>
-        <li class="link-item">
-            <a href="Scheduling in Your Computer.html">Scheduling in Your Computer</a>
-            <p>Tutorial 4 - Chapter 4 Pt. 1 (Extra)</p>
-        </li>
-        <li class="link-item">
-            <a href="Inside CPU Scheduling.html">Inside CPU Scheduling</a>
-            <p>Tutorial 5 - Chapter 4 Pt. 2</p>
-        </li>
-        <li class="link-item">
-            <a href="CPU Scheduling in Your Computer.html">CPU Scheduling in Your Computer</a>
-            <p>Tutorial 5 - Chapter 4 Pt. 2 (Extra)</p>
-        </li>
-        <li class="link-item">
-            <a href="Inside Deadlock.html">Inside Deadlock</a>
-            <p>Tutorial 6 - Chapter 5</p>
-        </li>
-        <li class="link-item">
-            <a href="Deadlock in Your Computer.html">Deadlock In Your Computer</a>
-            <p>Tutorial 6 - Chapter 5 (Extra)</p>
-        </li>
-        <li class="link-item">
-            <a href="Inside Deadlock Handling.html">Inside Deadlock Handling</a>
-            <p>Tutorial 7 - Chapter 6</p>
-        </li>
-        <li class="link-item">
-            <a href="Deadlock Handling in Your Computer.html">Deadlock Handling in Your Computer</a>
-            <p>Tutorial 7 - Chapter 6 (Extra)</p>
-        </li>
-        <li class="link-item">
-            <a href="Tutorial 7 Answers Explained.html">Tutorial 7 Explained</a>
-            <p>Tutorial 7 - Chapter 6 Explained</p>
-        </li>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+      </svg>
+      <svg class="icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.42 1.42"></path>
+      </svg>
+      <span id="theme-label">Dark</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="page-title">
+    <p class="eyebrow">CCA201 &middot; Operating Systems</p>
+    <h1 id="page-title">Every lab, in one place.</h1>
+    <p class="lede">Search and filter all twelve tutorials and twenty-eight interactive simulations. Pages are grouped by tutorial and chapter, so you can jump straight to the topic you need.</p>
+    <ul class="stats">
+      <li><strong>12</strong> tutorials</li>
+      <li><strong>28</strong> simulations</li>
+      <li><strong>3</strong> chapter groups</li>
+      <li><strong>40</strong> pages total</li>
     </ul>
+  </section>
 
+  <div class="controls">
+    <div class="searchbox">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input id="search" type="search" placeholder="Search pages, topics or keywords&hellip;" autocomplete="off" spellcheck="false" aria-label="Search pages, topics or keywords">
+      <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+      <button class="clear-search" id="clear-search" type="button" aria-label="Clear search" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="chips" role="group" aria-label="Filter pages by type">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All pages <span class="num">40</span></button>
+      <button class="chip" type="button" data-filter="tutorials" aria-pressed="false">Tutorials <span class="num">12</span></button>
+      <button class="chip" type="button" data-filter="simulations" aria-pressed="false">Simulations <span class="num">28</span></button>
+      <button class="chip" type="button" data-filter="quizzes" aria-pressed="false">Quizzes <span class="num">4</span></button>
+    </div>
+  </div>
+
+  <p class="status" id="result-status" role="status" aria-live="polite">Showing all 40 pages.</p>
+
+  <!-- ================= Tutorials ================= -->
+  <section class="group" data-group aria-labelledby="tutorials-title">
+    <div class="group-head">
+      <h2 id="tutorials-title">Tutorials</h2>
+      <span class="group-count" data-count>12</span>
+      <p class="group-sub">Tutorials 1&ndash;7 &middot; Chapters 1&ndash;6</p>
+    </div>
+    <div class="grid">
+
+      <a class="card" href="Inside the OS – interactive lab.html" data-kind="tutorial" data-quiz="false"
+         data-search="inside the os interactive lab tutorial 1 chapter 1 foundations kernel processes operating system">
+        <div class="card-top"><span class="badge">Tutorial 1</span></div>
+        <h3>Inside the OS</h3>
+        <p>An interactive lab on processes, the kernel and how an operating system fits together.</p>
+        <div class="card-foot"><span class="tag">Foundations</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="Inside Memory.html" data-kind="tutorial" data-quiz="false"
+         data-search="inside memory tutorial 2 chapter 2 memory hierarchy allocation address translation ram">
+        <div class="card-top"><span class="badge">Tutorial 2</span></div>
+        <h3>Inside Memory</h3>
+        <p>Memory hierarchy, allocation and address translation, brought to life.</p>
+        <div class="card-foot"><span class="tag">Memory</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="Inside Paging.html" data-kind="tutorial" data-quiz="false"
+         data-search="inside paging tutorial 3 chapter 3 page tables frames address translation virtual memory">
+        <div class="card-top"><span class="badge">Tutorial 3</span></div>
+        <h3>Inside Paging</h3>
+        <p>Page tables, frames and address translation, step by step.</p>
+        <div class="card-foot"><span class="tag">Paging</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="Inside Scheduling.html" data-kind="tutorial" data-quiz="false"
+         data-search="inside scheduling tutorial 4 chapter 4 part 1 process scheduling timeline queue">
+        <div class="card-top"><span class="badge">Tutorial 4</span></div>
+        <h3>Inside Scheduling</h3>
+        <p>Process scheduling fundamentals with an interactive timeline.</p>
+        <div class="card-foot"><span class="tag">Scheduling</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="Scheduling in Your Computer.html" data-kind="tutorial" data-quiz="false"
+         data-search="scheduling in your computer tutorial 4 chapter 4 extra real machine process scheduler">
+        <div class="card-top"><span class="badge">Tutorial 4</span></div>
+        <h3>Scheduling in Your Computer</h3>
+        <p>See how scheduling decisions play out on your own machine.</p>
+        <div class="card-foot"><span class="tag">Extra</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="Inside CPU Scheduling.html" data-kind="tutorial" data-quiz="false"
+         data-search="inside cpu scheduling tutorial 5 chapter 4 part 2 algorithms gantt chart fcfs sjf round robin">
+        <div class="card-top"><span class="badge">Tutorial 5</span></div>
+        <h3>Inside CPU Scheduling</h3>
+        <p>CPU scheduling algorithms with live Gantt charts and comparisons.</p>
+        <div class="card-foot"><span class="tag">Scheduling</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CPU Scheduling in Your Computer.html" data-kind="tutorial" data-quiz="false"
+         data-search="cpu scheduling in your computer tutorial 5 chapter 4 extra real cpu trace">
+        <div class="card-top"><span class="badge">Tutorial 5</span></div>
+        <h3>CPU Scheduling in Your Computer</h3>
+        <p>Trace real CPU scheduling behaviour, step by step.</p>
+        <div class="card-foot"><span class="tag">Extra</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="Inside Deadlock.html" data-kind="tutorial" data-quiz="false"
+         data-search="inside deadlock tutorial 6 chapter 5 conditions resource graph detection">
+        <div class="card-top"><span class="badge">Tutorial 6</span></div>
+        <h3>Inside Deadlock</h3>
+        <p>Deadlock conditions, resource graphs and detection, made visual.</p>
+        <div class="card-foot"><span class="tag">Deadlock</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="Deadlock in Your Computer.html" data-kind="tutorial" data-quiz="false"
+         data-search="deadlock in your computer tutorial 6 chapter 5 extra real systems">
+        <div class="card-top"><span class="badge">Tutorial 6</span></div>
+        <h3>Deadlock in Your Computer</h3>
+        <p>Spot deadlocks in everyday systems and reason about them.</p>
+        <div class="card-foot"><span class="tag">Extra</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="Inside Deadlock Handling.html" data-kind="tutorial" data-quiz="false"
+         data-search="inside deadlock handling tutorial 7 chapter 6 avoidance prevention detection recovery">
+        <div class="card-top"><span class="badge">Tutorial 7</span></div>
+        <h3>Inside Deadlock Handling</h3>
+        <p>Avoidance, prevention, detection and recovery, one step at a time.</p>
+        <div class="card-foot"><span class="tag">Deadlock</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="Deadlock Handling in Your Computer.html" data-kind="tutorial" data-quiz="false"
+         data-search="deadlock handling in your computer tutorial 7 chapter 6 extra scenarios">
+        <div class="card-top"><span class="badge">Tutorial 7</span></div>
+        <h3>Deadlock Handling in Your Computer</h3>
+        <p>Apply deadlock handling strategies to realistic scenarios.</p>
+        <div class="card-foot"><span class="tag">Extra</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="Tutorial 7 Answers Explained.html" data-kind="tutorial" data-quiz="false"
+         data-search="tutorial 7 answers explained chapter 6 worked solutions walkthrough questions">
+        <div class="card-top"><span class="badge">Tutorial 7</span></div>
+        <h3>Tutorial 7 Answers Explained</h3>
+        <p>Full worked answers with interactive demonstrations for every question.</p>
+        <div class="card-foot"><span class="tag">Explained</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ================= Chapter 6 ================= -->
+  <section class="group" data-group aria-labelledby="chap6-title">
+    <div class="group-head">
+      <h2 id="chap6-title">Chapter 6 Simulations</h2>
+      <span class="group-count" data-count>21</span>
+      <p class="group-sub">Storage, I/O &amp; concurrency</p>
+    </div>
+    <div class="grid">
+
+      <a class="card" href="CCA SIMULATION/Chap 6/IO_Channel_Simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="io channel simulation chapter 6 input output offload cpu device controller">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>I/O Channel Simulation</h3>
+        <p>See how an I/O channel offloads device work from the CPU.</p>
+        <div class="card-foot"><span class="tag">I/O</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/Polling_Interrupt_Simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="polling interrupt simulation chapter 6 communication among devices input output">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>Polling vs Interrupts</h3>
+        <p>Compare polling with interrupt-driven communication among devices.</p>
+        <div class="card-foot"><span class="tag">I/O</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/IO_Subsystem_Quiz.html" data-kind="simulation" data-quiz="true"
+         data-search="io subsystem quiz chapter 6 components input output pop quiz questions">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>I/O Subsystem Quiz</h3>
+        <p>A pop quiz on the components that make up the I/O subsystem.</p>
+        <div class="card-foot"><span class="tag">Quiz</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/N-Step_SCAN_simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="n-step scan simulation chapter 6 disk scheduling n step algorithm head movement">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>N-Step SCAN</h3>
+        <p>N-step SCAN disk scheduling, animated step by step.</p>
+        <div class="card-foot"><span class="tag">Disk scheduling</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/C_SCAN_simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="c-scan simulation chapter 6 circular scan disk scheduling elevator">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>C-SCAN</h3>
+        <p>Circular SCAN disk scheduling, visualised.</p>
+        <div class="card-foot"><span class="tag">Disk scheduling</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/C_LOOK_simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="c-look simulation chapter 6 circular look disk scheduling elevator">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>C-LOOK</h3>
+        <p>The circular LOOK disk scheduling algorithm in action.</p>
+        <div class="card-foot"><span class="tag">Disk scheduling</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/LOOK_simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="look simulation chapter 6 elevator algorithm disk scheduling head movement">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>LOOK (Elevator Algorithm)</h3>
+        <p>Watch the LOOK elevator algorithm service disk requests.</p>
+        <div class="card-foot"><span class="tag">Disk scheduling</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/RAID_0_Simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="raid 0 simulation chapter 6 striping speed no redundancy disk array">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>RAID 0</h3>
+        <p>Striping for speed, with no redundancy.</p>
+        <div class="card-foot"><span class="tag">RAID</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/RAID_1_Simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="raid 1 simulation chapter 6 mirroring redundancy duplicate disks">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>RAID 1</h3>
+        <p>Mirroring data across disks for full redundancy.</p>
+        <div class="card-foot"><span class="tag">RAID</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/RAID_2_Simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="raid 2 simulation chapter 6 bit-level striping hamming code error correction">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>RAID 2</h3>
+        <p>Bit-level striping with Hamming code error correction.</p>
+        <div class="card-foot"><span class="tag">RAID</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/RAID_3_Simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="raid 3 simulation chapter 6 byte-level striping dedicated parity disk">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>RAID 3</h3>
+        <p>Byte-level striping with a dedicated parity disk.</p>
+        <div class="card-foot"><span class="tag">RAID</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/RAID_4_Simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="raid 4 simulation chapter 6 block-level striping dedicated parity disk bottleneck">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>RAID 4</h3>
+        <p>Block-level striping with a dedicated parity disk.</p>
+        <div class="card-foot"><span class="tag">RAID</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/RAID_5_Simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="raid 5 simulation chapter 6 striping distributed parity">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>RAID 5</h3>
+        <p>Striping with distributed parity.</p>
+        <div class="card-foot"><span class="tag">RAID</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/RAID_6_Simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="raid 6 simulation chapter 6 double parity two disk failure tolerance">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>RAID 6</h3>
+        <p>Two independent parity blocks for double-failure tolerance.</p>
+        <div class="card-foot"><span class="tag">RAID</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/RAID_Quiz.html" data-kind="simulation" data-quiz="true"
+         data-search="raid quiz chapter 6 levels 0 1 2 3 4 5 6 pop quiz questions">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>RAID 0&ndash;6 Quiz</h3>
+        <p>A pop quiz across every RAID level, from 0 to 6.</p>
+        <div class="card-foot"><span class="tag">Quiz</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/Optical_Disc_Simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="optical disc storage simulation chapter 6 pits lands laser cd dvd blu-ray">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>Optical Disc Storage</h3>
+        <p>How pits, lands and lasers store data on optical discs.</p>
+        <div class="card-foot"><span class="tag">Storage</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/CD_DVD_Blu_ray_Quiz.html" data-kind="simulation" data-quiz="true"
+         data-search="cd dvd blu-ray quiz chapter 6 optical media formats questions">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>CD, DVD &amp; Blu-ray Quiz</h3>
+        <p>Test your knowledge of optical media formats.</p>
+        <div class="card-foot"><span class="tag">Quiz</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/Optical_Disk_Storage_Quiz.html" data-kind="simulation" data-quiz="true"
+         data-search="optical disk storage quiz chapter 6 cd dvd blu-ray questions">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>Optical Disk Storage Quiz</h3>
+        <p>Check your understanding of optical storage.</p>
+        <div class="card-foot"><span class="tag">Quiz</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/Solid_State_Storage_Simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="solid state storage simulation chapter 6 ssd flash floating gate memory">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>Solid State Storage</h3>
+        <p>Floating-gate memory and how SSDs store data without moving parts.</p>
+        <div class="card-foot"><span class="tag">Storage</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/semaphore_simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="semaphore simulation chapter 6 counting wait signal concurrency shared resource">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>Semaphore Simulation</h3>
+        <p>Step through counting-semaphore wait and signal operations.</p>
+        <div class="card-foot"><span class="tag">Concurrency</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 6/binary_semaphore_simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="binary semaphore simulation chapter 6 mutex wait signal lock concurrency">
+        <div class="card-top"><span class="badge">Chapter 6</span></div>
+        <h3>Binary Semaphore Simulation</h3>
+        <p>Watch a binary semaphore guard a single shared resource.</p>
+        <div class="card-foot"><span class="tag">Concurrency</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ================= Chapter 7 ================= -->
+  <section class="group" data-group aria-labelledby="chap7-title">
+    <div class="group-head">
+      <h2 id="chap7-title">Chapter 7 Simulations</h2>
+      <span class="group-count" data-count>7</span>
+      <p class="group-sub">Disks, tape &amp; storage devices</p>
+    </div>
+    <div class="grid">
+
+      <a class="card" href="CCA SIMULATION/Chap 7/application_execution_simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="application execution simulation how an application runs chapter 7 hard disk cpu program">
+        <div class="card-top"><span class="badge">Chapter 7</span></div>
+        <h3>How an Application Runs</h3>
+        <p>Follow an application from hard disk to CPU during execution.</p>
+        <div class="card-foot"><span class="tag">Execution</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 7/io_device_simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="io device simulation chapter 7 dedicated shared virtual devices input output">
+        <div class="card-top"><span class="badge">Chapter 7</span></div>
+        <h3>I/O Device Simulator</h3>
+        <p>Dedicated, shared and virtual I/O devices compared.</p>
+        <div class="card-foot"><span class="tag">I/O</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 7/fixed_vs_movable_head.html" data-kind="simulation" data-quiz="false"
+         data-search="fixed vs movable head simulator chapter 7 magnetic drives hard disk">
+        <div class="card-top"><span class="badge">Chapter 7</span></div>
+        <h3>Fixed vs Movable Head</h3>
+        <p>Compare fixed-head and movable-head magnetic drives.</p>
+        <div class="card-foot"><span class="tag">Disks</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 7/disk_scheduling.html" data-kind="simulation" data-quiz="false"
+         data-search="disk scheduling laboratory chapter 7 algorithms fcfs sstf scan look c-scan c-look">
+        <div class="card-top"><span class="badge">Chapter 7</span></div>
+        <h3>Disk Scheduling Lab</h3>
+        <p>A laboratory for comparing disk scheduling algorithms.</p>
+        <div class="card-foot"><span class="tag">Disk scheduling</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 7/magnetic_tape_simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="nine-track magnetic tape simulator chapter 7 tape read write tracks">
+        <div class="card-top"><span class="badge">Chapter 7</span></div>
+        <h3>Nine-Track Magnetic Tape</h3>
+        <p>Read and write nine-track magnetic tape, track by track.</p>
+        <div class="card-foot"><span class="tag">Tape</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 7/tape_blocking_simulation.html" data-kind="simulation" data-quiz="false"
+         data-search="magnetic tape irg ibg tape blocking simulation chapter 7 inter-record gap inter-block gap">
+        <div class="card-top"><span class="badge">Chapter 7</span></div>
+        <h3>Tape Blocking: IRG vs IBG</h3>
+        <p>Inter-record gaps versus inter-block gaps on magnetic tape.</p>
+        <div class="card-foot"><span class="tag">Tape</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+      <a class="card" href="CCA SIMULATION/Chap 7/storage_comparison.html" data-kind="simulation" data-quiz="false"
+         data-search="direct access storage comparison chapter 7 hdd hard disk optical disc ssd">
+        <div class="card-top"><span class="badge">Chapter 7</span></div>
+        <h3>HDD vs Optical vs SSD</h3>
+        <p>Direct access storage compared across all three technologies.</p>
+        <div class="card-foot"><span class="tag">Storage</span><span class="open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div>
+      </a>
+
+    </div>
+  </section>
+
+  <div class="empty" id="empty" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m20 20-3.5-3.5M8.5 11h5"></path>
+    </svg>
+    <h2>No pages found</h2>
+    <p>Try a different keyword, or clear the search and filters.</p>
+    <button class="chip" id="empty-reset" type="button">Clear search &amp; filters</button>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>CCA201 Operating Systems &middot; 40 pages indexed</p>
+    <p><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5M6 11l6-6 6 6"></path>
+  </svg>
+</button>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Theme ---------- */
+  var root = document.documentElement;
+  var toggle = document.getElementById('theme-toggle');
+  var themeLabel = document.getElementById('theme-label');
+  var media = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function applyTheme(theme, persist) {
+    var dark = theme === 'dark';
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    toggle.setAttribute('aria-pressed', String(dark));
+    toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    themeLabel.textContent = dark ? 'Light' : 'Dark';
+    if (persist) {
+      try { localStorage.setItem('cca201-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+  }
+
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+
+  toggle.addEventListener('click', function () {
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+  });
+
+  var onSystemChange = function (event) {
+    var saved = null;
+    try { saved = localStorage.getItem('cca201-theme'); } catch (e) {}
+    if (!saved) applyTheme(event.matches ? 'dark' : 'light', false);
+  };
+  if (typeof media.addEventListener === 'function') {
+    media.addEventListener('change', onSystemChange);
+  } else if (typeof media.addListener === 'function') {
+    media.addListener(onSystemChange);
+  }
+
+  /* ---------- Search & filtering ---------- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.group'));
+  var search = document.getElementById('search');
+  var clearSearch = document.getElementById('clear-search');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
+  var status = document.getElementById('result-status');
+  var empty = document.getElementById('empty');
+  var emptyReset = document.getElementById('empty-reset');
+  var total = cards.length;
+  var activeFilter = 'all';
+
+  function normalize(value) {
+    return String(value || '')
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '');
+  }
+
+  cards.forEach(function (card) {
+    card.dataset.haystack = normalize(card.dataset.search || '') + ' ' + normalize(card.textContent);
+  });
+
+  function matchesFilter(card) {
+    if (activeFilter === 'tutorials') return card.dataset.kind === 'tutorial';
+    if (activeFilter === 'simulations') return card.dataset.kind === 'simulation';
+    if (activeFilter === 'quizzes') return card.dataset.quiz === 'true';
+    return true;
+  }
+
+  function update() {
+    var query = search.value.trim();
+    var terms = normalize(query).split(/\s+/).filter(Boolean);
+    var visible = 0;
+
+    cards.forEach(function (card) {
+      var haystack = card.dataset.haystack;
+      var ok = matchesFilter(card) && terms.every(function (term) {
+        return haystack.indexOf(term) !== -1;
+      });
+      card.hidden = !ok;
+      if (ok) visible += 1;
+    });
+
+    groups.forEach(function (group) {
+      var visibleInGroup = group.querySelectorAll('.card:not([hidden])').length;
+      group.hidden = visibleInGroup === 0;
+      var counter = group.querySelector('[data-count]');
+      if (counter) counter.textContent = String(visibleInGroup);
+    });
+
+    empty.hidden = visible !== 0;
+    clearSearch.hidden = search.value.length === 0;
+
+    if (visible === total && !query && activeFilter === 'all') {
+      status.textContent = 'Showing all ' + total + ' pages.';
+    } else {
+      status.textContent = 'Showing ' + visible + ' of ' + total + ' pages' +
+        (query ? ' for \u201C' + query + '\u201D' : '') + '.';
+    }
+  }
+
+  search.addEventListener('input', update);
+
+  search.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') {
+      var first = cards.filter(function (card) { return !card.hidden; })[0];
+      if (first && search.value.trim()) {
+        event.preventDefault();
+        first.click();
+      }
+    } else if (event.key === 'Escape' && search.value) {
+      event.preventDefault();
+      search.value = '';
+      update();
+    }
+  });
+
+  clearSearch.addEventListener('click', function () {
+    search.value = '';
+    update();
+    search.focus();
+  });
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      activeFilter = chip.dataset.filter;
+      chips.forEach(function (other) {
+        other.setAttribute('aria-pressed', String(other === chip));
+      });
+      update();
+    });
+  });
+
+  emptyReset.addEventListener('click', function () {
+    activeFilter = 'all';
+    chips.forEach(function (chip) {
+      chip.setAttribute('aria-pressed', String(chip.dataset.filter === 'all'));
+    });
+    search.value = '';
+    update();
+    search.focus();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    var tag = (event.target && event.target.tagName) || '';
+    var typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' ||
+      (event.target && event.target.isContentEditable);
+    if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      event.preventDefault();
+      search.focus();
+      search.select();
+    }
+  });
+
+  update();
+
+  /* ---------- Back to top ---------- */
+  var toTop = document.getElementById('to-top');
+  var ticking = false;
+
+  function syncTopButton() {
+    toTop.classList.toggle('show', window.scrollY > 600);
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      window.requestAnimationFrame(syncTopButton);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  syncTopButton();
+})();
+</script>
 </body>
 </html>
