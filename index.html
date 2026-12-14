@@ -180,7 +180,7 @@
   main {
     max-width: 1140px;
     margin: 0 auto;
-    padding: 52px 24px 40px;
+    padding: 24px;
   }
 
   .hero { max-width: 720px; margin-bottom: 30px; }
@@ -382,9 +382,9 @@
     color: var(--ink);
     text-decoration: none;
     box-shadow: 0 1px 0 rgba(24, 43, 38, 0.03);
-    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    transition: .2s ease-in-out !important;
   }
-  .card::before {
+  /* .card::before {
     content: "";
     position: absolute;
     inset: 0 0 auto 0;
@@ -393,7 +393,7 @@
     background: linear-gradient(90deg, var(--accent), transparent 75%);
     opacity: 0;
     transition: opacity 0.16s ease;
-  }
+  } */
   .card:hover {
     transform: translateY(-3px);
     border-color: var(--accent);
@@ -461,7 +461,7 @@
     font-size: 0.8rem;
     font-weight: 700;
   }
-  .open svg { width: 15px; height: 15px; transition: transform 0.16s ease; }
+  .open svg { width: 15px; height: 15px; transition: transform 0.2s ease-in-out !important; }
   .card:hover .open svg { transform: translateX(3px); }
 
   /* ---------- Empty state ---------- */
@@ -530,7 +530,7 @@
 
   @media (max-width: 720px) {
     .bar { padding: 11px 16px; }
-    main { padding: 38px 16px 30px; }
+    main { padding: 16px; }
     .hero { margin-bottom: 24px; }
     .brand-sub { display: none; }
     .theme-toggle { padding: 9px 13px; }
@@ -566,16 +566,9 @@
 <header class="site-header">
   <div class="bar">
     <a class="brand" href="index.html" aria-label="CCA201 lab index home">
-      <span class="logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="6" rx="1.5"></rect>
-          <rect x="3" y="14" width="18" height="6" rx="1.5"></rect>
-          <path d="M7 7h.01M7 17h.01"></path>
-        </svg>
-      </span>
       <span class="brand-text">
         <span class="brand-title">CCA201</span>
-        <span class="brand-sub">Lab &amp; simulation index</span>
+        <span class="brand-sub">tutorial &amp; simulation index</span>
       </span>
     </a>
 
@@ -593,7 +586,7 @@
 </header>
 
 <main id="main">
-  <section class="hero" aria-labelledby="page-title">
+  <!-- <section class="hero" aria-labelledby="page-title">
     <p class="eyebrow">CCA201 &middot; Operating Systems</p>
     <h1 id="page-title">Every lab, in one place.</h1>
     <p class="lede">Search and filter all twelve tutorials and twenty-eight interactive simulations. Pages are grouped by tutorial and chapter, so you can jump straight to the topic you need.</p>
@@ -603,7 +596,7 @@
       <li><strong>3</strong> chapter groups</li>
       <li><strong>40</strong> pages total</li>
     </ul>
-  </section>
+  </section> -->
 
   <div class="controls">
     <div class="searchbox">
@@ -628,14 +621,14 @@
     </div>
   </div>
 
-  <p class="status" id="result-status" role="status" aria-live="polite">Showing all 40 pages.</p>
+  <!-- <p class="status" id="result-status" role="status" aria-live="polite">Showing all 40 pages.</p> -->
 
   <!-- ================= Tutorials ================= -->
   <section class="group" data-group aria-labelledby="tutorials-title">
     <div class="group-head">
       <h2 id="tutorials-title">Tutorials</h2>
-      <span class="group-count" data-count>12</span>
-      <p class="group-sub">Tutorials 1&ndash;7 &middot; Chapters 1&ndash;6</p>
+      <!-- <span class="group-count" data-count>12</span> -->
+      <!-- <p class="group-sub">Tutorials 1&ndash;7 &middot; Chapters 1&ndash;6</p> -->
     </div>
     <div class="grid">
 
@@ -742,8 +735,8 @@
   <section class="group" data-group aria-labelledby="chap6-title">
     <div class="group-head">
       <h2 id="chap6-title">Chapter 6 Simulations</h2>
-      <span class="group-count" data-count>21</span>
-      <p class="group-sub">Storage, I/O &amp; concurrency</p>
+      <!-- <span class="group-count" data-count>21</span> -->
+      <!-- <p class="group-sub">Storage, I/O &amp; concurrency</p> -->
     </div>
     <div class="grid">
 
@@ -922,8 +915,8 @@
   <section class="group" data-group aria-labelledby="chap7-title">
     <div class="group-head">
       <h2 id="chap7-title">Chapter 7 Simulations</h2>
-      <span class="group-count" data-count>7</span>
-      <p class="group-sub">Disks, tape &amp; storage devices</p>
+      <!-- <span class="group-count" data-count>7</span> -->
+      <!-- <p class="group-sub">Disks, tape &amp; storage devices</p> -->
     </div>
     <div class="grid">
 
@@ -999,8 +992,8 @@
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <p>CCA201 Operating Systems &middot; 40 pages indexed</p>
-    <p><a href="#top">Back to top</a></p>
+    <p>ZumTheZazaKing  &copy;2026</p>
+    <!-- <p><a href="#top">Back to top</a></p> -->
   </div>
 </footer>
 
@@ -1102,12 +1095,12 @@
     empty.hidden = visible !== 0;
     clearSearch.hidden = search.value.length === 0;
 
-    if (visible === total && !query && activeFilter === 'all') {
-      status.textContent = 'Showing all ' + total + ' pages.';
-    } else {
-      status.textContent = 'Showing ' + visible + ' of ' + total + ' pages' +
-        (query ? ' for \u201C' + query + '\u201D' : '') + '.';
-    }
+    // if (visible === total && !query && activeFilter === 'all') {
+    //   status.textContent = 'Showing all ' + total + ' pages.';
+    // } else {
+    //   status.textContent = 'Showing ' + visible + ' of ' + total + ' pages' +
+    //     (query ? ' for \u201C' + query + '\u201D' : '') + '.';
+    // }
   }
 
   search.addEventListener('input', update);
